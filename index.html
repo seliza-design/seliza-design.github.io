@@ -1,44 +1,363 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.6">
-  <style type="text/css">
-    body {background-color: #f3f6fb}
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.2px Arial; color: #102749; -webkit-text-stroke: #102749}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 11.4px Arial; color: #1b2737; -webkit-text-stroke: #1b2737}
-    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: center; font: 9.6px Arial; color: #2555e8; -webkit-text-stroke: #2555e8}
-    p.p5 {margin: 0.0px 0.0px 30.0px 0.0px; text-align: center; font: 14.4px Arial; color: #535c72; -webkit-text-stroke: #535c72}
-    p.p6 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: center; font: 12.0px Arial; color: #ffffff; -webkit-text-stroke: #ffffff}
-    p.p8 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Arial; color: #1b2737; -webkit-text-stroke: #1b2737}
-    p.p10 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Arial; color: #535c72; -webkit-text-stroke: #535c72}
-    span.s1 {font-kerning: none; background-color: #ffffff}
-    span.s2 {font: 12.0px Arial; font-kerning: none; background-color: #ffffff}
-    span.s3 {font-kerning: none}
-    span.s4 {font-kerning: none; background-color: #102749}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sarah Elleman ✦ Y2K Web Zone</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap');
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: #24104f;
+      font-family: "VT323", monospace;
+      font-size: 21px;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,.9) 0 3px, transparent 4px),
+        radial-gradient(circle at 80% 30%, rgba(255,255,255,.8) 0 2px, transparent 3px),
+        linear-gradient(135deg, #ff77d9, #9f7cff 45%, #59e8ff);
+      background-size: 130px 130px, 170px 170px, 100% 100%;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .16;
+      background: repeating-linear-gradient(
+        0deg, transparent 0 3px, #fff 4px, transparent 5px
+      );
+      z-index: 20;
+    }
+
+    .page {
+      width: min(1050px, 94%);
+      margin: 28px auto 60px;
+    }
+
+    .window {
+      background: rgba(255,255,255,.84);
+      border: 4px ridge #fff;
+      box-shadow: 10px 10px 0 #4d1c83, 0 0 30px rgba(255,255,255,.7);
+    }
+
+    .titlebar {
+      padding: 7px 10px;
+      color: white;
+      font-family: "Press Start 2P", monospace;
+      font-size: 11px;
+      background: linear-gradient(90deg, #5420a4, #f22dbb, #00bfe9);
+      border-bottom: 3px solid #31105d;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .controls {
+      white-space: nowrap;
+      letter-spacing: 3px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 40px 20px 34px;
+      background:
+        linear-gradient(rgba(255,255,255,.35), rgba(255,255,255,.35)),
+        repeating-linear-gradient(45deg, #ffb5ed 0 12px, #dca7ff 12px 24px);
+    }
+
+    .sparkle {
+      color: #ff008c;
+      text-shadow: 2px 2px #fff;
+    }
+
+    h1 {
+      margin: 8px 0 4px;
+      font-family: "Press Start 2P", monospace;
+      font-size: clamp(27px, 6vw, 58px);
+      line-height: 1.25;
+      color: #5b1cb8;
+      text-shadow: 4px 4px 0 #ff62ce, 7px 7px 0 #fff;
+    }
+
+    .subtitle {
+      margin: 18px auto;
+      max-width: 650px;
+      font-size: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 14px;
+      background: #00eaff;
+      border: 3px outset #fff;
+      color: #24104f;
+      font-weight: bold;
+      transform: rotate(-2deg);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px;
+      background: #f5e7ff;
+      border-top: 3px dotted #d51ac1;
+      border-bottom: 3px dotted #d51ac1;
+    }
+
+    nav a, .button {
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(#ff71d5, #a72ee7);
+      border: 3px outset #fff;
+      padding: 7px 16px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    nav a:hover, .button:hover {
+      background: linear-gradient(#65f4ff, #2677e8);
+      transform: translateY(-2px);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.4fr .8fr;
+      gap: 18px;
+      padding: 20px;
+      background: rgba(255,255,255,.65);
+    }
+
+    .card {
+      background: #fff7ff;
+      border: 3px solid #6922a6;
+      padding: 20px;
+      box-shadow: 5px 5px 0 #ff4dc9;
+    }
+
+    .card h2 {
+      margin-top: 0;
+      color: #d20e99;
+      font-family: "Press Start 2P", monospace;
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .profile-pic {
+      width: 145px;
+      height: 145px;
+      margin: 5px auto 18px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background: radial-gradient(circle, #fff 0 15%, #ff7cd9 16% 35%, #8e65ff 36% 60%, #3fe8ff 61%);
+      border: 5px double #5c1a98;
+      border-radius: 50%;
+      color: #35106c;
+      font-family: "Press Start 2P", monospace;
+      font-size: 13px;
+      box-shadow: 0 0 0 7px #fff, 0 0 0 10px #ff49c7;
+    }
+
+    .facts {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .facts li {
+      padding: 7px 0;
+      border-bottom: 2px dotted #c987e8;
+    }
+
+    .facts b { color: #6320b5; }
+
+    .marquee {
+      overflow: hidden;
+      white-space: nowrap;
+      background: #13112c;
+      color: #65f8ff;
+      padding: 7px 0;
+      border: 3px inset #fff;
+      font-family: "VT323", monospace;
+      font-size: 25px;
+    }
+
+    .marquee span {
+      display: inline-block;
+      padding-left: 100%;
+      animation: scroll 14s linear infinite;
+    }
+
+    @keyframes scroll {
+      to { transform: translateX(-100%); }
+    }
+
+    .guestbook {
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(90deg, #fff2fc, #d9ffff);
+      border-top: 4px dashed #8d21c8;
+    }
+
+    .counter {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 12px;
+      background: #10101b;
+      color: #55ff75;
+      border: 3px inset #aaa;
+      letter-spacing: 5px;
+      font-family: monospace;
+    }
+
+    footer {
+      text-align: center;
+      color: white;
+      text-shadow: 2px 2px #4b117f;
+      margin-top: 20px;
+      font-size: 20px;
+    }
+
+    .star {
+      animation: twinkle 1.2s infinite alternate;
+      display: inline-block;
+    }
+
+    @keyframes twinkle {
+      from { transform: scale(1) rotate(0deg); opacity: .7; }
+      to { transform: scale(1.35) rotate(15deg); opacity: 1; }
+    }
+
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+      h1 { font-size: 30px; }
+    }
   </style>
 </head>
 <body>
-<p class="p1"><span class="s1"><b>Sarah Elleman</b><b></b></span></p>
-<p class="p2"><span class="s1">About</span><span class="s2"> </span><span class="s1">Interests</span><span class="s2"> </span><span class="s1">Contact</span></p>
-<p class="p3"><span class="s3"><b>UNIVERSITY OF MISSOURI–ST. LOUIS</b></span></p>
-<h1 style="margin: 0.0px 0.0px 24.0px 0.0px; text-align: center; font: 64.0px Arial; color: #102749; -webkit-text-stroke: #102749"><span class="s3"><b>Sarah Elleman</b></span></h1>
-<p class="p5"><span class="s3">University student building my skills, exploring new ideas, and preparing for what comes next.</span></p>
-<p class="p6"><span class="s4"><b>Get to know me</b><b></b></span></p>
-<h2 style="margin: 0.0px 0.0px 18.0px 0.0px; font: 24.0px Arial; color: #102749; -webkit-text-stroke: #102749"><span class="s1"><b>About Me</b><b></b></span></h2>
-<p class="p8"><span class="s1">Hi, I'm Sarah (Renn) Elleman, a student at the University of Missouri–St. Louis. This website is a place to introduce myself, highlight my interests, and share my academic and professional journey.</span></p>
-<h2 style="margin: 0.0px 0.0px 18.0px 0.0px; font: 24.0px Arial; color: #102749; -webkit-text-stroke: #102749"><span class="s3"><b>My Interests</b></span></h2>
-<h3 style="margin: 0.0px 0.0px 10.0px 0.0px; font: 14.0px Arial; color: #102749; -webkit-text-stroke: #102749"><span class="s1"><b>Education</b><b></b></span></h3>
-<p class="p10"><span class="s1">Growing my knowledge through coursework, projects, and new learning opportunities.</span></p>
-<h3 style="margin: 0.0px 0.0px 10.0px 0.0px; font: 14.0px Arial; color: #102749; -webkit-text-stroke: #102749"><span class="s1"><b>Goals</b><b></b></span></h3>
-<p class="p10"><span class="s1">Developing experiences and skills that will help me reach my academic and career goals.</span></p>
-<h3 style="margin: 0.0px 0.0px 10.0px 0.0px; font: 14.0px Arial; color: #102749; -webkit-text-stroke: #102749"><span class="s1"><b>Future</b><b></b></span></h3>
-<p class="p10"><span class="s1">Exploring opportunities to connect what I learn at UMSL with meaningful work and experiences.</span></p>
-<h2 style="margin: 0.0px 0.0px 18.0px 0.0px; font: 24.0px Arial; color: #102749; -webkit-text-stroke: #102749"><span class="s3"><b>Contact</b></span></h2>
-<p class="p8"><span class="s3">Interested in connecting? Contact me via email at sepbc@umsystem.edu</span></p>
-<p class="p6"><span class="s4">© 2026 Sarah Elleman · University of Missouri–St. Louis</span></p>
+  <main class="page">
+
+    <section class="window">
+      <div class="titlebar">
+        <span>✦ SARAH.EXE — PERSONAL WEB ZONE ✦</span>
+        <span class="controls">_ □ X</span>
+      </div>
+
+      <div class="hero">
+        <div class="sparkle">★ ★ ★ WELCOME TO MY WEBSITE ★ ★ ★</div>
+        <h1>Sarah Elleman</h1>
+        <p class="subtitle">
+          Student • Dreamer • Internet Explorer of the early 2000s
+        </p>
+        <span class="badge">UMSL STUDENT ✦ ONLINE</span>
+      </div>
+
+      <nav>
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT ME</a>
+        <a href="#student-life">STUDENT LIFE</a>
+        <a href="#favorites">FAVES</a>
+        <a href="#guestbook">GUESTBOOK</a>
+      </nav>
+
+      <div class="marquee">
+        <span>★ HELLO INTERNET!!! ★ YOU'VE FOUND SARAH'S CORNER OF THE WEB ★ STAY AWHILE ★ SIGN MY GUESTBOOK ★</span>
+      </div>
+
+      <div class="grid" id="home">
+        <section class="card" id="about">
+          <h2>♡ ABOUT SARAH</h2>
+          <div class="profile-pic">SARAH<br>✦<br>WEB<br>GIRL</div>
+          <p>
+            Hey!!! I'm <strong>Sarah Elleman</strong>, a student at the
+            <strong>University of Missouri–St. Louis</strong>. Welcome to my
+            totally awesome little corner of cyberspace.
+          </p>
+          <p>
+            This site is inspired by the golden age of personal webpages:
+            glitter, bright colors, chunky buttons, pixel vibes, and a little
+            bit of internet chaos. 💿
+          </p>
+        </section>
+
+        <aside class="card">
+          <h2>✦ QUICK INFO</h2>
+          <ul class="facts">
+            <li><b>Name:</b> Sarah Elleman</li>
+            <li><b>School:</b> UMSL</li>
+            <li><b>Status:</b> Student ✧</li>
+            <li><b>Vibe:</b> Y2K forever</li>
+            <li><b>Current mood:</b> ✨ ONLINE ✨</li>
+          </ul>
+        </aside>
+
+        <section class="card" id="student-life">
+          <h2>☆ UMSL STUDENT LIFE</h2>
+          <p>
+            College is a whole adventure! This space can become a digital
+            scrapbook for classes, campus memories, projects, goals, and
+            everything else that makes student life interesting.
+          </p>
+          <p>
+            <span class="star">✦</span> Learning new things<br>
+            <span class="star">✦</span> Making memories<br>
+            <span class="star">✦</span> Chasing big goals<br>
+            <span class="star">✦</span> Surviving the semester
+          </p>
+        </section>
+
+        <section class="card" id="favorites">
+          <h2>♡ MY FAVE THINGS</h2>
+          <p>
+            💿 Music & playlists<br>
+            💻 Computers & the internet<br>
+            💖 Cute Y2K aesthetics<br>
+            ✨ Sparkles, stars & neon<br>
+            📸 Photos & memories
+          </p>
+        </section>
+      </div>
+
+      <section class="guestbook" id="guestbook">
+        <h2>♡ SIGN MY GUESTBOOK ♡</h2>
+        <p>Thanks for visiting my little piece of the internet!!!</p>
+        <button class="button" onclick="guestbook()">SIGN GUESTBOOK ✦</button>
+        <div class="counter" id="counter">VISITOR 000042</div>
+      </section>
+    </section>
+
+    <footer>
+      <span class="star">★</span>
+      Made with glitter & HTML by Sarah Elleman
+      <span class="star">★</span>
+      <br>
+      Best viewed with maximum sparkle.
+    </footer>
+  </main>
+
+  <script>
+    function guestbook() {
+      const message = prompt("Leave Sarah a little message! 💖");
+      if (message) {
+        alert("OMG!!! Your message was received! ✦\\n\\n" + message);
+      }
+    }
+
+    let visitors = 42;
+    setInterval(() => {
+      visitors++;
+      document.getElementById("counter").textContent =
+        "VISITOR " + String(visitors).padStart(6, "0");
+    }, 15000);
+  </script>
 </body>
 </html>
